@@ -1,4 +1,4 @@
-const CHATBOT_CONFIG = Object.freeze({
+export const CHATBOT_CONFIG = Object.freeze({
     storageKey: 'huflit_chatbot_position',
     maxSuggestions: 4,
     typingDelay: 420,
@@ -8,7 +8,7 @@ const CHATBOT_CONFIG = Object.freeze({
     mobileBreakpoint: 520
 });
 
-const CHATBOT_SUGGESTIONS = [
+export const CHATBOT_SUGGESTIONS = [
     'Tôi muốn tìm tài liệu tiếng Anh.',
     'Có tài liệu dành cho người mới bắt đầu không?',
     'Tôi muốn luyện Listening và phát âm.',
@@ -17,7 +17,7 @@ const CHATBOT_SUGGESTIONS = [
     'Có tài liệu IELTS hoặc TOEIC không?'
 ];
 
-const CHATBOT_INTENTS = [
+export const CHATBOT_INTENTS = [
     {
         id: 'grammar',
         keywords: ['grammar', 'ngu phap', 'tense', 'thì', 'sentence', 'verb', 'clause'],
