@@ -11,7 +11,7 @@ export const randomColor = (colors) =>
         const resources = new Set();
         let disposed = false;
 
-        export function disposeResource(resource) {
+        function disposeResource(resource) {
             if (!resource || !resources.has(resource)) {
                 return;
             }
