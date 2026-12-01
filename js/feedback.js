@@ -412,16 +412,42 @@ function renderSubmittedSurveys() {
     ));
 
     const fragment = document.createDocumentFragment();
+    let renderedCount = 0;
 
-    surveys.forEach((survey) => {
-        fragment.appendChild(createSubmittedFeedbackCard(survey));
+    // Render each submitted survey independently so one malformed legacy
+    // record cannot prevent the remaining feedback from appearing.
+    surveys.forEach((survey, index) => {
+        try {
+            const card = createSubmittedFeedbackCard(survey);
+            if (card) {
+                fragment.appendChild(card);
+                renderedCount += 1;
+            }
+        } catch (error) {
+            console.error(
+                `[Feedback] Unable to render submitted survey at index ${index}:`,
+                error
+            );
+        }
     });
 
-    FEATURED_FEEDBACK.forEach((entry) => {
-        fragment.appendChild(createFeaturedFeedbackCard(entry));
+    // Featured feedback must remain visible even if submitted data is invalid.
+    FEATURED_FEEDBACK.forEach((entry, index) => {
+        try {
+            const card = createFeaturedFeedbackCard(entry);
+            if (card) {
+                fragment.appendChild(card);
+                renderedCount += 1;
+            }
+        } catch (error) {
+            console.error(
+                `[Feedback] Unable to render featured feedback at index ${index}:`,
+                error
+            );
+        }
     });
 
-    if (!surveys.length && !FEATURED_FEEDBACK.length) {
+    if (renderedCount === 0) {
         fragment.appendChild(createEmptyFeedbackMessage());
     }
 
@@ -447,4 +473,8 @@ function initializeFeedback() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', initializeFeedback);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeFeedback, { once: true });
+} else {
+    initializeFeedback();
+}
